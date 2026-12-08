@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opifex Screen — Free Open-Source Screen Studio Alternative (Windows &amp; Web)</title>
+  <meta name="description" content="Free, open-source, 100% local Screen Studio alternative for Windows, macOS & Linux. Smooth spring auto-zoom, studio wallpapers, rounded frames, webcam bubble & 60fps export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>OPIFEX <b>SCREEN</b></span>
+      <span class="tag">OPEN-SOURCE STUDIO</span>
+    </div>
+
+    <div class="top-center">
+      <div class="rec-status" id="rec-status">
+        <span class="rec-dot" id="rec-dot"></span>
+        <span id="rec-timer">00:00</span>
+        <span class="rec-hint" id="rec-hint">Preview Mode</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn" id="btn-pick-screen">🖥️ Select Screen</button>
+      <button type="button" class="btn" id="btn-webcam">📷 Webcam</button>
+      <button type="button" class="btn primary" id="btn-record">⏺ Start Recording</button>
+      <a href="https://github.com/jalixreal/opifex-screen" target="_blank" rel="noopener" class="btn ghost">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Studio Controls -->
+    <aside class="sidebar">
+      <div class="group">
+        <div class="kicker">ASPECT RATIO</div>
+        <div class="pill-grid" id="ratio-group">
+          <button type="button" class="pill-btn active" data-ratio="16:9">16:9 HD</button>
+          <button type="button" class="pill-btn" data-ratio="9:16">9:16 Reels</button>
+          <button type="button" class="pill-btn" data-ratio="1:1">1:1 Square</button>
+          <button type="button" class="pill-btn" data-ratio="4:3">4:3 Classic</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="kicker">STUDIO WALLPAPER</div>
+        <div class="bg-grid" id="bg-grid"></div>
+      </div>
+
+      <div class="group">
+        <div class="kicker">FRAME &amp; SHADOW</div>
+        <label class="slider-row">
+          <span>Padding <b id="val-pad">72px</b></span>
+          <input type="range" id="sl-pad" min="0" max="150" value="72" />
+        </label>
+        <label class="slider-row">
+          <span>Corners <b id="val-rad">18px</b></span>
+          <input type="range" id="sl-rad" min="0" max="36" value="18" />
+        </label>
+        <label class="slider-row">
+          <span>Shadow <b id="val-shd">48%</b></span>
+          <input type="range" id="sl-shd" min="0" max="100" value="48" />
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-chrome" checked />
+          <span>macOS / Opifex Window Bar</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-cursor" checked />
+          <span>Highlight Zoom Clicks</span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="kicker">SPRING CAMERA ZOOM</div>
+        <div class="pill-grid">
+          <button type="button" class="pill-btn active" data-zoom="1">1.0× Full</button>
+          <button type="button" class="pill-btn" data-zoom="1.65">1.65× Focus</button>
+          <button type="button" class="pill-btn" data-zoom="2.2">2.2× Close</button>
+          <button type="button" class="pill-btn" id="btn-reset-zoom">↺ Reset</button>
+        </div>
+        <p class="tip">Tip: Click anywhere on the canvas during recording to spring-zoom smoothly into that spot (press <b>Z</b> to toggle zoom).</p>
+      </div>
+
+      <div class="group">
+        <div class="kicker">EXPORT</div>
+        <button type="button" class="btn primary full hidden" id="btn-download">⬇ Download 60fps Video (.webm)</button>
+        <p class="tip" id="export-info">100% local processing in your browser. Zero watermarks, zero uploads, MIT open-source.</p>
+      </div>
+    </aside>
+
+    <!-- Center Live 60fps Compositor Canvas -->
+    <section class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="studio-canvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="stage-bar">
+        <span>Click canvas to set Spring Zoom target · Press <b>Space</b> to Record · <b>Z</b> to Zoom</span>
+        <span class="mono" id="res-label">1280 × 720 · 60 FPS</span>
+      </div>
+    </section>
+  </main>
+
+  <video id="screen-video" autoplay playsinline muted class="hidden"></video>
+  <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
+
+  <script src="app.js"></script>
+</body>
+</html>
